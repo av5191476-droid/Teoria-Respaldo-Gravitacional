@@ -1,0 +1,264 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-noshorthands,es-nodecimaldot,es-tabla]{babel}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,array,enumitem,xcolor}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{pgfplots}\pgfplotsset{compat=1.17}
+\usetikzlibrary{arrows.meta}
+\definecolor{azul}{HTML}{1F5FA8}\definecolor{rojo}{HTML}{B5482A}
+\usepackage[colorlinks,allcolors=azul]{hyperref}
+\hypersetup{pdftitle={Hipótesis del Respaldo Gravitacional},pdfsubject={Agujeros negros como servidores de respaldo de universos}}
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{prop}{Proposición}[section]\newtheorem{coro}[prop]{Corolario}
+\theoremstyle{definition}\newtheorem{post}{Postulado}\newtheorem{conj}{Conjetura}
+\theoremstyle{remark}\newtheorem*{obs}{Observación}
+\newcommand{\lP}{\ell_{\mathrm P}}\newcommand{\mP}{m_{\mathrm P}}\newcommand{\tP}{t_{\mathrm P}}
+\newcommand{\dd}{\mathrm d}\newcommand{\Hil}{\mathcal H}\newcommand{\Riem}{\mathrm{Riem}}
+\setlist{itemsep=2pt,topsep=4pt}\setlength{\emergencystretch}{2em}
+\title{\bfseries Hipótesis del Respaldo Gravitacional\\[4pt]\large Agujeros negros como servidores de respaldo de universos}
+\author{Ensayo teórico especulativo}\date{24 de diciembre de 2026}
+\setlength{\belowcaptionskip}{6pt}
+\begin{document}\maketitle
+\begin{abstract}\noindent
+La Hipótesis del Respaldo Gravitacional (HRG) propone que un agujero negro almacena el estado de lo que absorbe y que su núcleo regular puede restaurarlo en un universo hijo. Aquí se formula con una acción de seis derivadas, basada en el Trabajo Fin de Grado (TFG) de E.~Margalejo Hernández~\cite{tfg}. Se obtienen cuatro resultados. (i)~Schwarzschild es solución exacta de la acción del TFG para cualquier acoplamiento, y deja de serlo al añadir un término de Riemann. (ii)~Se calcula la corrección de ese término al horizonte, la temperatura y la entropía. (iii)~La información recuperable se reparte entre el universo padre y el hijo según una ley exacta, $\varphi_R+\varphi_H=1$. (iv)~Bajo una hipótesis holográfica, la fracción restaurada no supera $(r_-/r_+)^2$. Esta cota descarta una copia íntegra a través de un núcleo microscópico y lleva a reformular la hipótesis: lo que se transmite sería una \emph{semilla} comprimida. Ninguna observación respalda hoy la HRG.
+\end{abstract}
+
+\section{Postulados y convenciones}
+Se usa la signatura $(-,+,+,+)$ y, salvo donde se escriben las constantes, $G=c=\hbar=k_B=1$. $\lP$, $\mP$ y $\tP$ son las unidades de Planck. Las \emph{proposiciones} se demuestran o se derivan bajo las hipótesis que enuncian; las \emph{conjeturas} no están demostradas.
+
+\begin{post}[Conservación]\label{p:uni} La evolución completa es unitaria (o isométrica) sobre el conjunto de padre, agujero negro e hijo.\end{post}
+\begin{post}[Capacidad]\label{p:cap} Un horizonte de área $A$ almacena como máximo $S=A/4\lP^2$.\end{post}
+\begin{post}[Núcleo regular]\label{p:nuc} El interior contiene un núcleo de curvatura finita, delimitado por un horizonte interno $r_-$.\end{post}
+\begin{post}[Restauración]\label{p:res} El núcleo puede rebotar y abrir una región en expansión causalmente separada, el universo hijo.\end{post}
+\begin{post}[Migración]\label{p:mig} El estado cuántico se transfiere, no se duplica.\end{post}
+
+El quinto postulado no es independiente. La Proposición~\ref{pr:reparto} muestra que se sigue del primero.
+
+\section{Dinámica gravitatoria}\label{s:din}
+\subsection{La acción}
+El TFG estudia la acción con $\eta=0$. La HRG adopta su extensión natural, contemplada en la ec.~(18) de ese trabajo:
+\begin{equation}\label{e:accion}
+S=\frac1{2\kappa}\int\dd^4x\sqrt{-g}\,\Bigl(\gamma R+\alpha R\,\Box R+\beta R_{\mu\nu}\Box R^{\mu\nu}+\eta R_{\mu\nu\rho\sigma}\Box R^{\mu\nu\rho\sigma}\Bigr),\qquad \kappa=8\pi G .
+\end{equation}
+Los coeficientes $\alpha,\beta,\eta$ tienen dimensión de longitud a la cuarta.
+
+\subsection{La singularidad sobrevive sin el término de Riemann}
+\begin{prop}\label{pr:sch} Si $\eta=0$, toda métrica con $R_{\mu\nu}=0$ es solución en el vacío, para cualquier $\alpha$ y $\beta$. En particular lo es Schwarzschild.\end{prop}
+\begin{proof} Los términos añadidos son cuadráticos en $R_{\mu\nu}$ y sus contracciones. Tras integrar por partes,
+\[\delta\!\int\!\sqrt{-g}\,R_{\mu\nu}\Box R^{\mu\nu}=\int\!\sqrt{-g}\,\bigl(2\,\Box R^{\mu\nu}\,\delta R_{\mu\nu}+\mathcal O(R_{\mu\nu}\,R_{\rho\sigma})\,\delta g\bigr),\]
+y cada sumando conserva al menos un factor de Ricci o de sus derivadas. Lo mismo vale para $R\,\Box R$. Todos se anulan si $R_{\mu\nu}=0$, y el término $\gamma R$ aporta el tensor de Einstein, que también es nulo.\end{proof}
+\begin{coro}\label{c:tfg} En el TFG, una integración con los datos iniciales de Schwarzschild en $r=10$ debe devolver Schwarzschild también con $\alpha=\beta=5$ o $50$.\end{coro}
+Los datos usados allí son otros: $A'(10)=0{,}99$ y $B'(10)=-0{,}2$, frente a $-0{,}031$ y $0{,}02$ para Schwarzschild con $GM=1$. Por tanto, los horizontes en $r=0{,}39$, $1$ y $10{,}5$ no pueden atribuirse solo a los acoplamientos.
+
+\subsection{El término de Riemann obliga a cambiar la solución}
+Se escribe la métrica como $\dd s^2=-N^2f\,\dd t^2+\dd r^2/f+r^2\dd\Omega^2$ y se varía la acción reducida respecto de $N$ y $f$.
+\begin{prop}\label{pr:riem} Sobre Schwarzschild, $f_0=1-2M/r$, el término $\eta$ produce las ecuaciones residuales
+\begin{equation}\label{e:residuo}
+E_N=\frac{720\,\eta M^2(r-2M)}{r^7},\qquad E_f=-\frac{144\,\eta M^2}{r^6},
+\end{equation}
+donde $E_q$ es la derivada funcional de $\int\!N r^2\mathcal L\,\dd r$. Si $\eta\neq0$ y $M\ne0$, Schwarzschild no es solución.\end{prop}
+Las ecuaciones linealizadas $-2(rh)'+E_N=0$ y $2rn'+E_f=0$, con $\gamma=1$, dan la métrica corregida a primer orden en $\eta$:
+\begin{equation}\label{e:metrica}
+f=1-\frac{2M}r-\frac{24\,\eta M^2(3r-5M)}{r^7},\qquad N=1-\frac{12\,\eta M^2}{r^6}.
+\end{equation}
+\begin{prop}\label{pr:termo} A primer orden en $\eta/M^4$,
+\begin{align}
+r_+&=2M\Bigl(1+\frac{3\eta}{16M^4}\Bigr),& T&=\frac1{8\pi M}\Bigl(1-\frac{3\eta}{8M^4}\Bigr),\label{e:rT}\\
+S&=4\pi M^2-\frac{3\pi\eta}{2M^2}=\frac{A}{4}-\frac{3\pi\eta}{M^2}.\label{e:S}
+\end{align}\end{prop}
+\begin{proof} $r_+$ y $T=Nf'/4\pi$ se obtienen de \eqref{e:metrica}. La entropía resulta de integrar $\dd S=\dd M/T$, con la constante de integración nula. Como control independiente, la corrección a la energía libre a temperatura fija es la acción euclídea del término nuevo sobre la solución sin corregir:
+\[\Delta F\big|_T=-\frac{\eta}{4}\int_{2M}^{\infty}\!r^2\,\bigl(-\nabla_\lambda R_{\mu\nu\rho\sigma}\nabla^\lambda R^{\mu\nu\rho\sigma}\bigr)\dd r=\frac{3\eta}{16M^3}.\]
+Coincide con $-T\,\Delta S|_M$, el valor que predice \eqref{e:S}.\end{proof}
+La capacidad del servidor deja así de ser exactamente el área: si $\eta>0$, es algo menor. Para un agujero negro estelar, $\eta/M^4$ es despreciable salvo que $\eta^{1/4}$ alcance kilómetros. La expansión \eqref{e:metrica} falla cerca del centro, de modo que no decide por sí sola si hay un núcleo regular.
+
+\subsection{Espectro y condiciones de estabilidad}\label{s:esp}
+Hasta términos cúbicos en la curvatura, el término de Riemann equivale a los otros dos con los cambios $\alpha\to\alpha-\eta$ y $\beta\to\beta+4\eta$. Los sectores de espín 2 y espín 0 del propagador quedan multiplicados por
+\begin{equation}\label{e:P}
+P_2(k^2)=\gamma+(\beta+4\eta)\,k^4,\qquad P_0(k^2)=\gamma-2(3\alpha+\beta+\eta)\,k^4 .
+\end{equation}
+\begin{prop}\label{pr:signos} Con $\gamma>0$, no hay polos en $k^2$ real positivo si y solo si
+\begin{equation}\label{e:signos}
+\beta+4\eta\ge0\quad\text{y}\quad 3\alpha+\beta+\eta\le0 .
+\end{equation}\end{prop}
+Si las desigualdades son estrictas, se definen $\Lambda_2^4=\gamma/(\beta+4\eta)$ y $\Lambda_0^4=-\gamma/[2(3\alpha+\beta+\eta)]$. Con $\gamma=1$, el potencial de una masa puntual es
+\begin{equation}\label{e:pot}
+\phi(r)=-\frac{GM}{r}\Bigl[1-\tfrac43\,e^{-\Lambda_2r/\sqrt2}\cos\tfrac{\Lambda_2r}{\sqrt2}+\tfrac13\,e^{-\Lambda_0r/\sqrt2}\cos\tfrac{\Lambda_0r}{\sqrt2}\Bigr].
+\end{equation}
+Como $1-e^{-x}\cos x=x-\tfrac{x^3}{3}+\mathcal O(x^4)$, el potencial es finito en el origen y carece de término lineal en $r$, que daría curvatura divergente:
+\begin{equation}
+\phi(0)=-\frac{GM}{\sqrt2}\Bigl(\tfrac43\Lambda_2-\tfrac13\Lambda_0\Bigr).
+\end{equation}
+
+\paragraph{Consecuencia para el TFG.} Sus valores $\alpha=\beta>0$, $\eta=0$ dan $3\alpha+\beta=4\alpha>0$ e incumplen \eqref{e:signos}. El sector escalar tiene un polo taquiónico en $k=K=(\gamma/8\alpha)^{1/4}$: $K=0{,}59$ para $(5,5,5)$ y $K=0{,}22$ para $(50,50,1)$. El potencial oscila como $\cos(Kr)/r$, en lugar de decaer limpiamente al newtoniano. La HRG debe trabajar en la región \eqref{e:signos}, por ejemplo con $\alpha<0$.
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}\begin{axis}[width=.82\linewidth,height=6.2cm,xmin=0,xmax=14,ymin=-1.6,ymax=0.15,xlabel={$r$ (unidades de $1/\Lambda$)},ylabel={$\phi/(GM\Lambda)$},legend pos=south east,legend style={draw=none,font=\small},domain=0.02:14,samples=220,axis lines=left]
+\addplot[gray,thick,dashed,domain=0.6:14]{-1/x};\addlegendentry{Newton}
+\addplot[azul,very thick]{-(1-exp(-x/sqrt(2))*cos(deg(x/sqrt(2))))/x};\addlegendentry{Región \eqref{e:signos}, $\Lambda_2=\Lambda_0=\Lambda$}
+\addplot[rojo,thick]{-(1-1.33333*exp(-x/sqrt(2))*cos(deg(x/sqrt(2)))+0.16667*(exp(-x)+cos(deg(x))))/x};\addlegendentry{Escalar taquiónico, $K=\Lambda$}
+\end{axis}\end{tikzpicture}
+\caption{Con los signos adecuados el potencial es finito en el origen y tiende al de Newton. Con los del TFG queda una oscilación que decae solo como $1/r$.}\label{f:pot}\end{figure}
+
+\paragraph{Problema abierto.} Fuera del eje real positivo, los polos de \eqref{e:P} son pares complejos conjugados $k^2=\pm i\Lambda^2$. Evitan taquiones reales, pero siguen siendo grados de libertad fantasma, y la unitariedad que exige el Postulado~\ref{p:uni} no está garantizada.
+
+\subsection{Indicio de núcleo regular}
+Para la gravedad más general de seis derivadas, con acoplamientos genéricos, las únicas soluciones estáticas y esféricas que admiten un desarrollo de Frobenius en $r=0$ son regulares~\cite{gk}. Schwarzschild sí admite ese desarrollo. La Proposición~\ref{pr:sch} muestra entonces que la acción del TFG no es genérica en ese sentido.
+\begin{conj}[Existencia del núcleo]\label{c:nuc} Existen acoplamientos que cumplen \eqref{e:signos} y, completados con términos cúbicos de Riemann, admiten una familia de soluciones con masa $M>0$, centro regular, espacio plano en el infinito y dos horizontes $r_-<r_+$.\end{conj}
+
+\section{Modelo efectivo del servidor}\label{s:hay}
+Mientras la Conjetura~\ref{c:nuc} siga abierta, se usa como modelo la métrica de Hayward~\cite{hay}. No es solución de \eqref{e:accion}: solo sirve para cuantificar los postulados.
+\begin{equation}\label{e:hay}
+f(r)=1-\frac{2Mr^2}{r^3+2M\ell^2},\qquad f\xrightarrow[r\to0]{}1-\frac{r^2}{\ell^2},\qquad R_{\mu\nu\rho\sigma}R^{\mu\nu\rho\sigma}\Big|_{r=0}=\frac{24}{\ell^4}.
+\end{equation}
+El centro es un trozo de espacio de de~Sitter con ritmo de expansión $H=1/\ell$. Es la geometría que cabría esperar en el germen de un universo inflacionario.
+\begin{prop}\label{pr:hay} Los horizontes cumplen $2M=r^3/(r^2-\ell^2)$. Hay dos si y solo si $M>M_\ast=\tfrac{3\sqrt3}4\ell$, y se funden en $r_\ast=\sqrt3\,\ell$. La gravedad superficial y la temperatura son
+\begin{equation}\label{e:kappa}
+\kappa(r_\pm)=\frac{r_\pm^2-3\ell^2}{2r_\pm^3},\qquad T=\frac{\kappa(r_+)}{2\pi},\qquad T_{\max}=\frac1{18\pi\ell}\ \text{ en } r_+=3\ell .
+\end{equation}\end{prop}
+\begin{proof} $f=0$ da la relación para $M$. Su mínimo en $r>\ell$ está en $r^2=3\ell^2$. Derivando $f$ y usando $r^3+2M\ell^2=2Mr^2$ se obtiene $f'=3/2M-2/r$, y $\kappa=f'/2$. Por último, $\dd\kappa/\dd r=0$ exige $r^2=9\ell^2$.\end{proof}
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}\begin{axis}[width=.82\linewidth,height=6.2cm,xmin=0,xmax=9,ymin=-1.1,ymax=1.15,xlabel={$r/\ell$},ylabel={$f(r)$},legend pos=south east,legend style={draw=none,font=\small},domain=0:9,samples=200,axis lines=left]
+\addplot[gray,forget plot]{0};
+\addplot[gray,thick,dashed]{1-2*x^2/(x^3+2)};\addlegendentry{$M=\ell$: sin horizonte}
+\addplot[azul,thick]{1-2.598*x^2/(x^3+2.598)};\addlegendentry{$M=M_\ast\approx1{,}30\,\ell$: extremo}
+\addplot[rojo,very thick]{1-6*x^2/(x^3+6)};\addlegendentry{$M=3\ell$: dos horizontes}
+\end{axis}\end{tikzpicture}
+\caption{Horizontes del modelo de Hayward: los ceros de $f$. El interior es el almacén y el exterior, la puerta de escritura.}\label{f:hay}\end{figure}
+
+Dos consecuencias afectan al almacenamiento:
+\begin{itemize}
+\item \textbf{Remanente frío.} $T\to0$ cuando $M\to M_\ast$. La evaporación se frena y deja un remanente, con capacidad $S_\ast=3\pi\ell^2/\lP^2$.
+\item \textbf{Inestabilidad.} Para $M\gg\ell$, $r_-\to\ell$ y $\kappa_-\to-1/\ell$. Las perturbaciones crecen al inicio como $e^{|\kappa_-|v}$, la llamada inflación de masa~\cite{ori}.
+\end{itemize}
+Existen geometrías regulares con $\kappa_-=0$ y sin ese crecimiento exponencial~\cite{ext}. La HRG necesita un núcleo de esa clase, o un rebote más rápido que la inestabilidad.
+
+\section{Teoría de la información del respaldo}\label{s:info}
+\subsection{Ley de reparto}
+Sea $Q$ un sistema de referencia que purifica el estado que cae, con entropía $S_Q$. Al final, $R$ es lo accesible en el universo padre (radiación y posible remanente) y $H$, el universo hijo. Se define la \emph{fracción recuperable}
+\begin{equation}
+\varphi_X=\frac{I(Q{:}X)}{2S_Q}=\frac{S_Q+S_X-S_{QX}}{2S_Q},\qquad 0\le\varphi_X\le1 .
+\end{equation}
+$\varphi_X=1$ equivale a poder reconstruir el estado a partir de $X$. $\varphi_X=0$ equivale a que $X$ no contenga nada sobre él.
+\begin{prop}[Reparto]\label{pr:reparto} Si el estado global sobre $QRH$ es puro (Postulado~\ref{p:uni}),
+\begin{equation}\label{e:reparto}\boxed{\ \varphi_R+\varphi_H=1\ }\end{equation}\end{prop}
+\begin{proof} La pureza implica $S_{QR}=S_H$ y $S_{QH}=S_R$. Entonces $I(Q{:}R)+I(Q{:}H)=2S_Q+S_R+S_H-S_{QR}-S_{QH}=2S_Q$.\end{proof}
+Si el padre recupera todo ($\varphi_R=1$), entonces $\varphi_H=0$ y $\rho_{QH}=\rho_Q\otimes\rho_H$: el hijo no hereda nada. Es la forma cuantitativa del teorema de no clonación y la predicción más nítida de la HRG. La recuperación desde la radiación es justamente lo que analizan Hayden y Preskill~\cite{hp}, bajo dinámica unitaria y de mezcla rápida.
+
+\subsection{La cota del cuello}
+Todo lo que llega al hijo atraviesa el núcleo.
+\begin{prop}[Cuello]\label{pr:cuello} Supóngase que (a) el estado se transmite a $H$ a través de un sistema cuya entropía máxima es la del horizonte interno, $S_-=\pi r_-^2/\lP^2$, y (b) el mensaje es el contenido máximo del agujero negro, $S_Q=\pi r_+^2/\lP^2$. Entonces
+\begin{equation}\label{e:cuello}\varphi_H\le\frac{S_-}{S_Q}=\Bigl(\frac{r_-}{r_+}\Bigr)^2 .\end{equation}\end{prop}
+\begin{proof} Para el sistema $K$ que cruza el cuello, $I(Q{:}K)\le2S_K\le2S_-$. La evolución posterior de $K$ a $H$ no puede aumentar la información mutua con $Q$. Se divide por $2S_Q$.\end{proof}
+La hipótesis (a) extiende el principio holográfico al horizonte interno. Es plausible, pero no está demostrada. La Tabla~\ref{t:cuello} aplica la cota a dos tamaños de núcleo: $r_-=\lP$ y el que corresponde a densidad de Planck, $r_-\sim(M/\mP)^{1/3}\lP$, como en las estrellas de Planck~\cite{rv}.
+
+\begin{table}[ht]\centering\small
+\caption{Capacidad total y cota del cuello. Masas aproximadas; $r_+=2GM/c^2$.}\label{t:cuello}
+\setlength{\tabcolsep}{5pt}\begin{tabular}{@{}lcccc@{}}\toprule
+ & & \multicolumn{2}{c}{$\varphi_H^{\max}$} & $S_-/k_B$\\
+Agujero negro & $S_+/k_B$ & $r_-=\lP$ & dens. de Planck & dens. de Planck\\\midrule
+$10\,M_\odot$ & $1{,}0\times10^{79}$ & $3\times10^{-79}$ & $3\times10^{-53}$ & $3\times10^{26}$\\
+Sagitario A*, $4{,}3\times10^{6}M_\odot$ & $1{,}9\times10^{90}$ & $2\times10^{-90}$ & $9\times10^{-61}$ & $2\times10^{30}$\\
+M87*, $6{,}5\times10^{9}M_\odot$ & $4{,}4\times10^{96}$ & $7\times10^{-97}$ & $5\times10^{-65}$ & $2\times10^{32}$\\\bottomrule
+\end{tabular}\end{table}
+
+\begin{coro} Bajo las hipótesis (a) y (b), una restauración íntegra exige $r_-=r_+$, es decir, un agujero negro extremo.\end{coro}
+La versión literal del \emph{backup}, una imagen completa del contenido, queda descartada para núcleos microscópicos. Hay tres salidas: negar la hipótesis holográfica (a), aceptar núcleos macroscópicos, o cambiar qué se respalda. La tercera es la más económica.
+
+\subsection{La semilla: respaldar el código, no el disco}
+\begin{conj}[Semilla]\label{c:sem} El núcleo no transmite el microestado, sino una descripción comprimida: leyes efectivas, acoplamientos y condiciones iniciales estadísticas. La restauración es posible si
+\begin{equation}\label{e:semilla}\mathcal K(\text{condiciones iniciales})\,\ln2\ \le\ \frac{\pi r_-^2}{\lP^2},\end{equation}
+donde $\mathcal K$ es la longitud en bits de la descripción más corta.\end{conj}
+Con densidad de Planck, un agujero negro de $10\,M_\odot$ dispondría de unos $4\times10^{26}$ bits. Bastan de sobra para un conjunto finito de parámetros con precisión finita. Además, los datos \emph{clásicos} sí pueden copiarse, así que la semilla puede coexistir con su original sin violar la Proposición~\ref{pr:reparto}. El universo hijo no repetiría la historia del padre: ejecutaría de nuevo el mismo código.
+
+La Conjetura~\ref{c:sem} acerca la HRG a la selección natural cosmológica de Smolin~\cite{sm}, donde los parámetros se heredan con pequeñas mutaciones. La HRG añade un mecanismo de tamaño: la cota \eqref{e:semilla} limita la precisión heredada. Si se transmiten $n$ parámetros, el error relativo por parámetro cumple como mínimo
+\begin{equation}\delta\gtrsim\exp\!\Bigl(-\frac{\pi r_-^2}{n\,\lP^2}\Bigr).\end{equation}
+Los núcleos de tamaño próximo a $\lP$ producirían mutaciones grandes; los mayores, copias casi exactas.
+
+\subsection{Respaldo distribuido}
+Un solo agujero negro registra únicamente lo que cae en él. Para un conjunto de masas $M_i$, sin rotación,
+\begin{equation}S_{\rm tot}=\frac{4\pi}{\mP^2}\sum_iM_i^2,\qquad \Delta S_{\rm fusi\acute on}=\frac{8\pi M_1M_2}{\mP^2}>0\ \text{ (sin masa radiada)}.\end{equation}
+La capacidad favorece pocos agujeros grandes; la redundancia, muchos pequeños. Si un código cuántico reparte $k$ cúbits lógicos entre $n$ agujeros negros equivalentes y tolera la pérdida de $d-1$, la cota de Singleton cuántica exige
+\begin{equation}\label{e:singleton}n-k\ge2(d-1)\quad\Longrightarrow\quad\frac{d-1}{n}\le\frac12\Bigl(1-\frac kn\Bigr)<\frac12 .\end{equation}
+\begin{conj}[Red de respaldo]\label{c:red} El entrelazamiento entre agujeros negros de un mismo universo forma un código corrector. El estado global sobrevive a la pérdida de una fracción de nodos inferior a $1/2$.\end{conj}
+No se conoce ningún mecanismo que genere ese código. La cota \eqref{e:singleton} solo dice cuál sería su mejor rendimiento posible.
+
+\section{Dinámica de la restauración}\label{s:reb}
+\subsection{Rebote}
+Como modelo del Postulado~\ref{p:res}, el núcleo homogéneo sigue la ecuación de Friedmann modificada de la cosmología cuántica de lazos, la misma que motiva las estrellas de Planck~\cite{rv}:
+\begin{equation}\label{e:lqc}\Bigl(\frac{\dot a}{a}\Bigr)^2=\frac{8\pi G}{3}\,\rho\Bigl(1-\frac{\rho}{\rho_c}\Bigr).\end{equation}
+\begin{prop} Para polvo, $\rho=\rho_c/a^3$, la solución es
+\begin{equation}a(\tau)=\bigl(1+6\pi G\rho_c\,\tau^2\bigr)^{1/3},\end{equation}
+regular para todo $\tau$, con contracción si $\tau<0$ y expansión si $\tau>0$. El radio mínimo de una masa $M$ es $r_b=(3M/4\pi\rho_c)^{1/3}$.\end{prop}
+\begin{proof} $\dot a/a=4\pi G\rho_c\tau/a^3$. Su cuadrado es $16\pi^2G^2\rho_c^2\tau^2/a^6$. El miembro derecho de \eqref{e:lqc} vale $\tfrac{8\pi G\rho_c}{3}(a^3-1)/a^6$, que es lo mismo porque $a^3-1=6\pi G\rho_c\tau^2$.\end{proof}
+Con $\rho_c=\mP/\lP^3$ resulta $r_b\approx0{,}6\,(M/\mP)^{1/3}\lP$, el tamaño empleado en la Tabla~\ref{t:cuello}.
+\begin{conj}[Desconexión]\label{c:des} La fase $\tau>0$ no emerge en el universo padre, sino en una región nueva cuyo ritmo de expansión inicial es del orden de $1/\ell$.\end{conj}
+Es una hipótesis fuerte. En la propuesta de Haggard y Rovelli el rebote ocurre en el \emph{mismo} universo, como agujero blanco~\cite{hr}. En ese caso no habría universo hijo, y la HRG sería falsa aunque el rebote existiera.
+
+\subsection{Competencia entre rebote y evaporación}
+La evaporación agota la mitad de la entropía inicial en el tiempo de Page. Con la estimación habitual $t_{\rm ev}=5120\pi(M/\mP)^3\tP$,
+\begin{equation}t_{\rm Page}=\bigl(1-2^{-3/2}\bigr)t_{\rm ev}\approx1{,}04\times10^4\Bigl(\frac M\mP\Bigr)^3\tP .\end{equation}
+Se parametriza el tiempo de rebote, visto desde fuera, como $\tau_b=\chi(M/\mP)^p\,\tP$. Si el rebote es un proceso aleatorio de tasa constante, la probabilidad de que ocurra antes del tiempo de Page es
+\begin{equation}\label{e:prob}P_{\rm rest}=1-\exp\!\Bigl[-\frac{1{,}04\times10^4}{\chi}\Bigl(\frac M\mP\Bigr)^{3-p}\Bigr].\end{equation}
+\begin{prop} Si $p<3$, $P_{\rm rest}\to1$ para $M\gg\mP$: los agujeros negros grandes restauran antes de que su información vuelva al padre. Si $p>3$, domina la evaporación.\end{prop}
+El valor $p=2$ corresponde a la estimación $\tau\sim m^2/\lP$ de Haggard y Rovelli~\cite{hr}. Para $10\,M_\odot$ y $\chi=1$ da unos $10^{27}$ años, frente a un tiempo de Page de $10^{70}$ años. Ningún agujero negro estelar habría restaurado todavía.
+
+\section{Conjeturas y criterios de refutación}\label{s:ref}
+La Tabla~\ref{t:ref} indica qué resultado haría caer cada conjetura y si hoy se puede comprobar.
+\begin{table}[ht]\centering\small
+\caption{Qué haría caer cada conjetura.}\label{t:ref}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{7.2cm}>{\raggedright\arraybackslash}p{4.4cm}@{}}\toprule
+Conjetura & Se refuta si\ldots & Accesible hoy\\\midrule
+\ref{c:nuc}. Núcleo & toda solución de \eqref{e:accion} con $M>0$, plana en el infinito y de signos \eqref{e:signos}, es singular & Sí, con cálculo numérico\\
+\ref{c:sem}. Semilla & las condiciones iniciales necesarias no caben en $S_-$, o el núcleo las borra & En parte: requiere un modelo del núcleo\\
+\ref{c:red}. Red & el entrelazamiento entre agujeros negros no tiene estructura de código & No\\
+\ref{c:des}. Desconexión & el rebote emerge como agujero blanco en el padre & Solo si se observara tal señal\\
+HRG en conjunto & $\varphi_R=1$: la radiación de Hawking devuelve toda la información cuántica, y tampoco hay semilla clásica & No, por los tiempos de evaporación\\\bottomrule
+\end{tabular}\end{table}
+
+\paragraph{Señal observacional.} Por \eqref{e:metrica}, las frecuencias de vibración tras una fusión se desviarían en
+\begin{equation}\frac{\delta\omega}{\omega}=C\,\frac{\eta}{M^4}+\mathcal O(\eta^2),\end{equation}
+con $C$ numérico aún sin calcular. La dependencia $M^{-4}$ es característica: los agujeros negros más ligeros serían los más sensibles. Detectarla probaría la acción \eqref{e:accion}, no la existencia de universos hijos.
+
+\paragraph{Debilidades principales.}
+\begin{enumerate}
+\item El universo hijo está causalmente desconectado, así que la restauración no es observable de forma directa.
+\item Los modos fantasma de \eqref{e:P} amenazan la unitariedad, de la que depende la ley de reparto.
+\item El modelo de Hayward no se ha derivado de la acción \eqref{e:accion}.
+\item La cota del cuello depende de aplicar la holografía a un horizonte interno que puede ser inestable.
+\end{enumerate}
+
+\section{Programa de trabajo}
+\begin{enumerate}
+\item Repetir los cálculos del TFG con datos de Schwarzschild, para comprobar el Corolario~\ref{c:tfg}.
+\item Repetirlos en la región \eqref{e:signos}, por ejemplo con $(\alpha,\beta,\eta,\gamma)=(-3,1,2,1)$, para la que $\Lambda_2^4=1/9$ y $\Lambda_0^4=1/12$.
+\item Integrar desde un centro regular, $f=1-r^2/\ell^2+\dots$, y ajustar los parámetros libres hasta lograr un espacio plano en el infinito. Esto decide la Conjetura~\ref{c:nuc}.
+\item Calcular $\kappa_-$ en las soluciones halladas y evaluar su estabilidad.
+\item Obtener la constante $C$ de las frecuencias de vibración.
+\end{enumerate}
+
+\section{Conclusión}
+La versión literal de la idea, un agujero negro como copia íntegra de un universo, tropieza con dos obstáculos. La ley de reparto prohíbe duplicar el estado cuántico, y la cota del cuello impide transmitirlo completo por un núcleo microscópico. Sobrevive una versión más modesta: el agujero negro como depósito de la \emph{semilla} con la que un universo puede volver a ejecutarse. El primer paso para ponerla a prueba es matemático y está al alcance: averiguar si la acción \eqref{e:accion} admite agujeros negros con núcleo regular.
+
+\appendix
+\section{Verificación de los cálculos}
+Las expresiones \eqref{e:residuo}--\eqref{e:S} se obtuvieron con álgebra simbólica (SymPy), calculando $\nabla_\lambda R_{\mu\nu\rho\sigma}$ para $N(r)$ y $f(r)$ arbitrarias. Con el mismo código se comprobó que:
+\begin{itemize}
+\item los términos en $\alpha$ y $\beta$ dan residuo nulo sobre Schwarzschild;
+\item el potencial \eqref{e:pot}, con su compañero espacial, y su análogo taquiónico cumplen las ecuaciones linealizadas en un punto de prueba, $r=1{,}7$, para cuatro elecciones de acoplamientos, incluidas las dos del TFG.
+\end{itemize}
+Las variaciones se hicieron en la acción reducida, válida para métricas estáticas y esféricas. El resto de las demostraciones es analítico. Ningún resultado de este ensayo ha pasado revisión por pares.
+
+\begin{thebibliography}{99}\small
+\bibitem{tfg} E.~Margalejo Hernández, \emph{Agujeros negros en teorías de gravitación no Einsteinianas}, Trabajo Fin de Grado en Física, TAZ-TFG-2024-4631 (2024).
+\bibitem{gk} B.~L.~Giacchini e I.~Kolář, \emph{Toward regular black holes in sixth-derivative gravity}, \href{https://arxiv.org/abs/2406.00997}{arXiv:2406.00997} (2024).
+\bibitem{hay} S.~A.~Hayward, \emph{Formation and evaporation of regular black holes}, Phys. Rev. Lett. 96, 031103 (2006), \href{https://arxiv.org/abs/gr-qc/0506126}{arXiv:gr-qc/0506126}.
+\bibitem{ori} R.~Carballo-Rubio et al., \emph{Inner horizon instability and the unstable cores of regular black holes}, JHEP 05 (2021) 132, \href{https://arxiv.org/abs/2101.05006}{arXiv:2101.05006}.
+\bibitem{ext} R.~Carballo-Rubio et al., \emph{Regular black holes without mass inflation instability}, JHEP 09 (2022) 118, \href{https://arxiv.org/abs/2205.13556}{arXiv:2205.13556}.
+\bibitem{hp} P.~Hayden y J.~Preskill, \emph{Black holes as mirrors: quantum information in random subsystems}, JHEP 09 (2007) 120, \href{https://arxiv.org/abs/0708.4025}{arXiv:0708.4025}.
+\bibitem{rv} C.~Rovelli y F.~Vidotto, \emph{Planck stars}, \href{https://arxiv.org/abs/1401.6562}{arXiv:1401.6562} (2014).
+\bibitem{hr} H.~M.~Haggard y C.~Rovelli, \emph{Quantum-gravity effects outside the horizon spark black to white hole tunneling}, Phys. Rev. D 92, 104020 (2015), \href{https://arxiv.org/abs/1407.0989}{arXiv:1407.0989}.
+\bibitem{sm} L.~Smolin, \emph{Temporal naturalism}, \S6.2, \href{https://arxiv.org/abs/1310.8539}{arXiv:1310.8539} (2013).
+\end{thebibliography}
+\end{document}
